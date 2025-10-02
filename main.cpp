@@ -7,6 +7,24 @@
 void decode_steganography(int image_data[], int data_size, std::string key) {
 
     int currentIndex = 1000;
+    int key_length = key.length();
+    int key_index = 0;
+    while (currentIndex < data_size) {
+        char key_char = key[key_index % key_length]; // Use modulo for a repeating key
+        int jump_distance = (int)key_char;
+        currentIndex += jump_distance;
+        if (currentIndex >= data_size){
+            break; 
+        }
+
+        int secret_value = image_data[currentIndex];
+        if (secret_value == 0) {
+            break;
+        }
+        std::cout << (char)secret_value;
+        key_index++;
+    }
+}
 
     // TODO: Implement the solve_steganography function.
     /**
